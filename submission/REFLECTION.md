@@ -20,3 +20,24 @@ Answer briefly, in your own words. This is graded on reasoning, not length.
    one where the graph is overkill.
 
 _Write your answers below._
+
+1. The most silent failure would be losing or mislabeling root-span fields when
+   flattening traces into Bronze, especially `input`, `output`, `status`, and
+   `split`. The pipeline would still run, but eval/DPO datasets would be wrong.
+   I would detect it with span-count checks, null-rate checks, split distribution
+   checks, and sampled trace-to-dataset lineage review.
+
+2. If decontamination is skipped, the model can train on the same prompts used
+   for grading. The eval score then becomes inflated because the model memorizes
+   expected answers instead of generalizing. The lie would show up as excellent
+   offline eval but weaker performance on fresh production prompts.
+
+3. A dangerous feature is a user's lifetime spend or fraud count. If a training
+   row for June 1 joins a value computed on June 4, the model sees information
+   that would not exist at prediction time. It needs an ASOF/point-in-time guard.
+
+4. The knowledge graph answers "Where does a widget ship from?" well because it
+   can traverse `widget -> accessory -> Hanoi fulfillment center`. Flat vector
+   retrieval struggles because no single chunk contains the full chain. For a
+   direct lookup like "What is the widget return window?", vector retrieval is
+   enough and the graph is overkill.
